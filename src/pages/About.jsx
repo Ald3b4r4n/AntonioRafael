@@ -97,6 +97,9 @@ export default function About() {
             <span className={styles.stackLabel}>Stack principal</span>
             <div className={styles.chips}>
               <span>Python</span>
+              <span>Kotlin</span>
+              <span>Jetpack Compose</span>
+              <span>Flutter</span>
               <span>React</span>
               <span>React Native</span>
               <span>Next.js</span>
@@ -106,6 +109,10 @@ export default function About() {
               <span>Firebase</span>
               <span>MongoDB</span>
               <span>Supabase</span>
+              <span>Three.js</span>
+              <span>Phaser</span>
+              <span>MCP &amp; agentes de IA</span>
+              <span>Extensões VS Code</span>
             </div>
           </div>
         </div>
