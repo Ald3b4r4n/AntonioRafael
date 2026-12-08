@@ -69,7 +69,7 @@ export default function SEO({
   useEffect(() => {
     const fullTitle = title
       ? `${title} — Antônio Rafael`
-      : "Antônio Rafael — Desenvolvedor Full Stack";
+      : "Antônio Rafael — Desenvolvedor Android e Desktop";
 
     // Base URL: prioridade ENV > prop > window.location.origin
     const envUrl =
@@ -88,7 +88,7 @@ export default function SEO({
     upsertMetaByName(
       "description",
       description ||
-        "Portfólio de Antônio Rafael Souza Cruz de Noronha — Desenvolvedor Full Stack. Projetos, experiências e formas de contato."
+        "Portfólio de Antônio Rafael Souza Cruz de Noronha — Desenvolvedor Android e Desktop. Projetos, experiências e formas de contato."
     );
     upsertMetaByName("author", "Antônio Rafael Souza Cruz de Noronha");
     upsertMetaByName("robots", noIndex ? "noindex,nofollow" : "index,follow");
@@ -97,7 +97,7 @@ export default function SEO({
     upsertMetaByName(
       "twitter:description",
       description ||
-        "Portfólio de Antônio Rafael Souza Cruz de Noronha — Desenvolvedor Full Stack."
+        "Portfólio de Antônio Rafael Souza Cruz de Noronha — Desenvolvedor Android e Desktop."
     );
     if (image) upsertMetaByName("twitter:image", image);
 
@@ -106,7 +106,7 @@ export default function SEO({
     upsertMetaByProperty(
       "og:description",
       description ||
-        "Portfólio de Antônio Rafael Souza Cruz de Noronha — Desenvolvedor Full Stack."
+        "Portfólio de Antônio Rafael Souza Cruz de Noronha — Desenvolvedor Android e Desktop."
     );
     upsertMetaByProperty("og:type", "website");
     upsertMetaByProperty("og:url", url);
@@ -153,7 +153,7 @@ export default function SEO({
           "@type": "Person",
           "@id": `${base}/#person`,
           name: "Antônio Rafael Souza Cruz de Noronha",
-          jobTitle: "Full Stack Developer",
+          jobTitle: "Android and Desktop Developer",
           url: base,
           sameAs: [
             "https://github.com/Ald3b4r4n",

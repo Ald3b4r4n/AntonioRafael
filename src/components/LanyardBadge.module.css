@@ -302,8 +302,8 @@
 
 /* Interação do cartão será desabilitada via --lanyard-pe definida no :root pelo Nav */
 
-/* MOBILE (≤ 720px): mostrar com barra própria no topo, sem sobrepor conteúdo */
-@media (max-width: 720px) {
+/* MOBILE e TABLET (< 1024px): mostrar com barra própria no topo, sem sobrepor conteúdo */
+@media (max-width: 1023px) {
   .stage {
     /* Aumenta o crachá no mobile para acomodar melhor o texto */
     --card-w: min(64vw, 260px);
@@ -344,32 +344,28 @@
   }
 }
 
-/* DESKTOP (≥ 721px): esconder barra própria e grudar no Nav */
-@media (min-width: 721px) {
+/* DESKTOP (≥ 1024px): pendurado no Nav, dentro da coluna reservada à direita
+ * do conteúdo (ver .hero em About.module.css), sem nunca cobrir o texto. */
+@media (min-width: 1024px) {
+  .stage {
+    --card-w: var(--badge-w);
+    --card-h: calc(var(--card-w) * 1.32);
+  }
   .ceiling {
     display: none;
   }
   .pivot {
     top: 0; /* nasce no topo da stage, colado no header */
-    left: calc(50% + var(--pivot-x, 0px));
+    left: calc(
+      50% + min(50%, var(--container-max) / 2) - var(--card-w) / 2 -
+        var(--space-8)
+    );
   }
-}
-
-/* DESKTOP médio (≥ 1366px): ajustar grid e tipografia, mantendo largura adaptativa */
-@media (min-width: 1366px) {
-  .stage { --card-h: calc(var(--card-w) * 1.32); }
-  .card { grid-template-columns: 18% 1fr; }
-  .name { letter-spacing: 1.6px; font-size: clamp(var(--font-size-lg), 2.4vw, 30px); }
-}
-
-/* DESKTOP grande (≥ 1600px): suavizar espaçamento, mantendo largura adaptativa */
-@media (min-width: 1600px) {
-  .stage { --card-w: clamp(300px, 16vw, 400px); --card-h: calc(var(--card-w) * 1.32); }
-  .name { letter-spacing: 1.4px; }
-}
-
-/* DESKTOP muito grande (≥ 1920px): usa exatamente as dimensões do backup */
-@media (min-width: 1920px) {
-  .stage { --card-w: clamp(200px, 26svh, 300px); --card-h: clamp(260px, 38svh, 380px); }
-  .name { letter-spacing: 1.2px; }
+  .card {
+    grid-template-columns: 18% 1fr;
+  }
+  .name {
+    letter-spacing: 1.4px;
+    font-size: clamp(var(--font-size-lg), 2vw, var(--font-size-2xl));
+  }
 }

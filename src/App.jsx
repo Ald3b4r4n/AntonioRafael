@@ -15,13 +15,13 @@ export default function App() {
   const render = () => {
     switch (activeTab) {
       case "about":
-        return <About />;
+        return <About onSeeProjects={() => setActiveTab("projects")} />;
       case "projects":
         return <Projects />;
       case "contact":
         return <Contact />;
       default:
-        return <About />;
+        return <About onSeeProjects={() => setActiveTab("projects")} />;
     }
   };
 

@@ -436,3 +436,138 @@
 .otherCard:hover .otherArrow {
   color: var(--color-primary);
 }
+
+/* ============================================================
+ * Visual refresh — accents, posters, motion
+ * ============================================================ */
+.gradient,
+.monogram {
+  background: linear-gradient(
+    135deg,
+    var(--palette-cyan-400),
+    var(--palette-indigo-200) 55%,
+    var(--palette-amber-300)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gradient {
+  text-shadow: none;
+}
+.blockHeading {
+  margin-bottom: var(--space-1);
+}
+.blockLead {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text-lead);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+.featuredList + .grid {
+  margin-top: var(--space-4);
+}
+.featuredCard,
+.card {
+  position: relative;
+  --accent: #78e8ff;
+  transition:
+    border-color var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+.featuredCard::before,
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent 80%);
+  z-index: 1;
+}
+.featuredCard:hover,
+.card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 20px 50px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.category {
+  color: var(--accent);
+}
+@media (min-width: 900px) {
+  .featuredCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.poster {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background:
+    radial-gradient(
+      70% 90% at 50% 0%,
+      color-mix(in srgb, var(--accent) 34%, transparent),
+      transparent 75%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0 1px,
+      transparent 1px 28px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0 1px,
+      transparent 1px 28px
+    ),
+    #0b1727;
+}
+.cover .poster {
+  border-radius: 0;
+  min-height: 0;
+}
+.poster img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+}
+.monogram {
+  font-family: var(--font-family-display);
+  font-size: 72px;
+  font-weight: var(--font-weight-black);
+}
+.posterLang {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: 4px var(--space-3);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  color: #06101c;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .block {
+    animation: rise 0.5s var(--ease-out) both;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .featuredCard:hover,
+  .card:hover {
+    transform: none;
+  }
+}

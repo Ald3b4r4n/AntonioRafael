@@ -222,6 +222,8 @@
   --container-max: 1120px;
   --container-narrow: 640px;
   --nav-height: 72px;
+  /* Largura do crachá no desktop; a Home reserva essa coluna para ele */
+  --badge-w: clamp(250px, 20vw, 280px);
 
   /* ============================================================
    * Backdrop / glass

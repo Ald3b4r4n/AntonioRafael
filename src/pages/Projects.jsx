@@ -11,6 +11,38 @@ import {
   categoryLabel,
 } from "../data/projects";
 
+const ACCENTS = {
+  Kotlin: "#b794ff",
+  Flutter: "#5cc8ff",
+  "C++": "#6ea8ff",
+  "C#": "#7ee0a1",
+  Python: "#ffd45c",
+  TypeScript: "#78e8ff",
+  JavaScript: "#fcd34d",
+};
+const accentOf = (p) => ACCENTS[p.tech[0]] ?? "#78e8ff";
+
+/** Capa gerada para projetos sem capturas: ícone do app ou iniciais */
+function Poster({ project }) {
+  const initials = project.title
+    .replace(/[^\p{L}\p{N} ]/gu, "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("");
+  return (
+    <div className={styles.poster} aria-hidden="true">
+      {project.icon ? (
+        <img src={project.icon} alt="" width={112} height={112} />
+      ) : (
+        <span className={styles.monogram}>{initials}</span>
+      )}
+      <span className={styles.posterLang}>{project.tech[0]}</span>
+    </div>
+  );
+}
+
 function ProjectLinks({ project, size = "md" }) {
   const { demo, repo, title } = project;
   if (!demo && !repo && !project.private) return null;
@@ -88,6 +120,7 @@ function FeaturedCard({ project }) {
   return (
     <li className={styles.featured}>
       <article
+        style={{ "--accent": accentOf(project) }}
         className={styles.featuredCard}
         aria-labelledby={`p-${project.slug}`}
       >
@@ -106,7 +139,11 @@ function FeaturedCard({ project }) {
           <TechRow tech={project.tech} />
           <ProjectLinks project={project} />
         </div>
-        <Gallery images={project.images} title={project.title} />
+        {project.images ? (
+          <Gallery images={project.images} title={project.title} />
+        ) : (
+          <Poster project={project} />
+        )}
       </article>
     </li>
   );
@@ -116,8 +153,12 @@ function ProjectCard({ project }) {
   const cover = project.images?.[0];
   return (
     <li>
-      <article className={styles.card} aria-labelledby={`p-${project.slug}`}>
-        {cover && (
+      <article
+        className={styles.card}
+        style={{ "--accent": accentOf(project) }}
+        aria-labelledby={`p-${project.slug}`}
+      >
+        {cover ? (
           <div className={styles.cover}>
             <img
               src={cover.src}
@@ -127,6 +168,10 @@ function ProjectCard({ project }) {
               loading="lazy"
               decoding="async"
             />
+          </div>
+        ) : (
+          <div className={styles.cover}>
+            <Poster project={project} />
           </div>
         )}
         <div className={styles.cardBody}>
@@ -171,17 +216,53 @@ function CompactCard({ project }) {
   );
 }
 
+const SECTION_COPY = {
+  android: {
+    title: "Apps Android",
+    lead: "Nativos em Kotlin com Jetpack Compose e multiplataforma em Flutter.",
+  },
+  desktop: {
+    title: "Software de desktop",
+    lead: "C++ e Python para Windows: runtimes, utilitários e jogos.",
+  },
+  ia: {
+    title: "IA & Dev Tools",
+    lead: "Ferramentas para quem programa com agentes.",
+  },
+  web: { title: "Web & SaaS", lead: "Produtos e sites no ar." },
+  games: { title: "Games", lead: "Jogos próprios, do navegador ao PC." },
+};
+
+function Section({ id, featured, regular }) {
+  const copy = SECTION_COPY[id];
+  if (!featured.length && !regular.length) return null;
+  return (
+    <div className={styles.block}>
+      <h2 className={styles.blockHeading}>{copy.title}</h2>
+      <p className={styles.blockLead}>{copy.lead}</p>
+      {featured.length > 0 && (
+        <ul className={styles.featuredList}>
+          {featured.map((p) => (
+            <FeaturedCard key={p.slug} project={p} />
+          ))}
+        </ul>
+      )}
+      {regular.length > 0 && (
+        <ul className={styles.grid}>
+          {regular.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function Projects() {
   const [filter, setFilter] = useState("all");
 
-  const { featured, regular, compact } = useMemo(() => {
-    const matches = (p) => filter === "all" || p.category === filter;
-    return {
-      featured: FEATURED.filter(matches),
-      regular: REGULAR.filter(matches),
-      compact: COMPACT.filter(matches),
-    };
-  }, [filter]);
+  const matches = (p) => filter === "all" || p.category === filter;
+  const compact = COMPACT.filter(matches);
 
   const counts = useMemo(() => {
     const c = { all: PROJECTS.length };
@@ -191,13 +272,11 @@ export default function Projects() {
     return c;
   }, []);
 
-  const empty = !featured.length && !regular.length && !compact.length;
-
   return (
     <section className="section" aria-labelledby="projects-title">
       <SEO
         title="Projetos"
-        description="Produtos digitais, apps Android e Flutter, ferramentas de IA para desenvolvedores e jogos: MounTrack, Singularity IDE, Hivemind, Pulse, Callorias e mais."
+        description="Apps Android em Kotlin e Flutter e software de desktop em C++ e Python: ThunderMan, Pulse, Vega, Callorias, Stive Stickers e mais."
         path="/projetos"
         jsonLd={{
           "@context": "https://schema.org",
@@ -214,11 +293,11 @@ export default function Projects() {
         <div className={styles.header}>
           <p className={styles.eyebrow}>Portfólio</p>
           <h1 id="projects-title" className={styles.heading}>
-            Produtos, ferramentas e experimentos
+            Apps Android e <span className={styles.gradient}>desktop</span>
           </h1>
           <p className={styles.sub}>
-            SaaS em produção, apps Android e Flutter, ferramentas de IA para
-            quem programa e alguns jogos. Código aberto no{" "}
+            Meu foco hoje: Kotlin e Flutter no celular; C++, C# e Python no
+            computador. Código aberto no{" "}
             <a
               href={GITHUB_PROFILE}
               target="_blank"
@@ -227,7 +306,7 @@ export default function Projects() {
             >
               GitHub
             </a>
-            ; os projetos de código fechado trazem uma síntese e capturas.
+            .
           </p>
         </div>
 
@@ -250,28 +329,15 @@ export default function Projects() {
           ))}
         </div>
 
-        {featured.length > 0 && (
-          <div className={styles.block}>
-            <h2 className={styles.blockHeading}>Em destaque</h2>
-            <ul className={styles.featuredList}>
-              {featured.map((p) => (
-                <FeaturedCard key={p.slug} project={p} />
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {regular.length > 0 && (
-          <div className={styles.block}>
-            <h2 className={styles.blockHeading}>
-              {filter === "all" ? "Mais trabalhos" : categoryLabel(filter)}
-            </h2>
-            <ul className={styles.grid}>
-              {regular.map((p) => (
-                <ProjectCard key={p.slug} project={p} />
-              ))}
-            </ul>
-          </div>
+        {CATEGORIES.filter((c) => filter === "all" || filter === c.id).map(
+          (c) => (
+            <Section
+              key={c.id}
+              id={c.id}
+              featured={FEATURED.filter((p) => p.category === c.id)}
+              regular={REGULAR.filter((p) => p.category === c.id)}
+            />
+          ),
         )}
 
         {compact.length > 0 && (
@@ -284,8 +350,6 @@ export default function Projects() {
             </ul>
           </div>
         )}
-
-        {empty && <p className={styles.sub}>Nenhum projeto nesta categoria.</p>}
 
         <p className={styles.footerNote}>
           Mais experimentos e protótipos em{" "}

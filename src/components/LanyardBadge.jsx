@@ -69,37 +69,7 @@ export default function LanyardBadge() {
     startIdle();
   }, []); // eslint-disable-line
 
-  // Alinha horizontalmente o pivô com o botão "Projetos" no desktop
   useEffect(() => {
-    const updateOffset = () => {
-      const el = stageRef.current;
-      if (!el) return;
-      if (window.innerWidth <= 720) {
-        el.style.setProperty("--pivot-x", "0px");
-        return;
-      }
-      const stageRect = el.getBoundingClientRect();
-      const anchor = document.querySelector('[data-lanyard-anchor="projects"]');
-      if (!anchor) {
-        el.style.setProperty("--pivot-x", "0px");
-        return;
-      }
-      const a = anchor.getBoundingClientRect();
-      const stageCenterX = stageRect.left + stageRect.width / 2;
-      const anchorCenterX = a.left + a.width / 2;
-      const dx = Math.round(anchorCenterX - stageCenterX);
-      el.style.setProperty("--pivot-x", `${dx}px`);
-    };
-
-    updateOffset();
-    window.addEventListener("resize", updateOffset);
-    let rAF;
-    const onScroll = () => {
-      cancelAnimationFrame(rAF);
-      rAF = requestAnimationFrame(updateOffset);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-
     // Mede comprimento base da corda (sem stretch)
     const measureBase = () => {
       try {
@@ -122,9 +92,6 @@ export default function LanyardBadge() {
     if (cordRef.current) ro.observe(cordRef.current);
 
     return () => {
-      window.removeEventListener("resize", updateOffset);
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(rAF);
       ro.disconnect?.();
     };
   }, []);
@@ -281,7 +248,7 @@ export default function LanyardBadge() {
       aria-labelledby="lanyard-caption"
     >
       <figcaption id="lanyard-caption" className={styles.srOnly}>
-        Crachá virtual de Antônio Rafael, CEO &amp; Full Stack Developer da
+        Crachá virtual de Antônio Rafael, CEO e desenvolvedor Android e Desktop da
         A&amp;R Software Development. Elemento decorativo — arraste com o mouse ou
         toque para balançar.
       </figcaption>
@@ -325,7 +292,7 @@ export default function LanyardBadge() {
               <br />
               RAFAEL
             </div>
-            <div className={styles.role}>Full Stack Developer</div>
+            <div className={styles.role}>Android &amp; Desktop</div>
             <div className={styles.meta}>CEO &mdash; A&amp;R Software Development</div>
           </div>
           <div className={styles.gloss} />

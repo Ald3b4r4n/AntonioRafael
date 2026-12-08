@@ -1,4 +1,4 @@
-export type CategoryId = "ia" | "mobile" | "web" | "games";
+export type CategoryId = "android" | "desktop" | "ia" | "web" | "games";
 
 export interface ProjectImage {
   src: string;
@@ -25,108 +25,41 @@ export interface Project {
   /** Código-fonte fechado: o card mostra o selo e a síntese do README */
   private?: boolean;
   images?: ProjectImage[];
+  /** Ícone do app, usado na capa quando não há capturas */
+  icon?: string;
 }
 
 export const CATEGORIES: { id: CategoryId; label: string }[] = [
+  { id: "android", label: "Android" },
+  { id: "desktop", label: "Desktop" },
   { id: "ia", label: "IA & Dev Tools" },
-  { id: "mobile", label: "Mobile" },
   { id: "web", label: "Web & SaaS" },
   { id: "games", label: "Games" },
 ];
+
+/** Áreas de foco atual, exibidas primeiro */
+export const FOCUS: CategoryId[] = ["android", "desktop"];
 
 export const GITHUB_PROFILE = "https://github.com/Ald3b4r4n";
 
 const gh = (name: string) => `${GITHUB_PROFILE}/${name}`;
 
 export const PROJECTS: Project[] = [
-  // ───────────── Destaques ─────────────
   {
-    slug: "mountrack",
-    title: "MounTrack",
-    category: "web",
-    tagline: "SaaS de acompanhamento de tratamento e vida saudável",
-    desc: "Plataforma mobile-first para acompanhar tratamento, peso, rotina alimentar e metas. Dashboard com indicadores, diário alimentar com metas de macros, controle de água e busca nutricional integrada (TBCA + FatSecret). Funciona online e offline, com sincronização em nuvem.",
-    tech: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Supabase",
-      "Firebase",
-      "Stripe",
-      "PWA",
-    ],
-    status: "Em produção",
+    slug: "thunderman",
+    title: "ThunderMan",
+    category: "desktop",
+    tagline: "Runtime nativo que roda Rayman do Sega Saturn no Windows e Android",
+    desc: "Reimplementação nativa do hardware do Saturn (CPUs SH-2, SCU, SMPC, CD block, VDP1, VDP2 e SCSP) com substituto em alto nível para a BIOS, launcher, remapeamento de controles e gerenciador de saves. Não inclui nenhum dado do jogo: é preciso ter o próprio disco. Projeto sem afiliação com Ubisoft ou Sega.",
+    tech: ["C++", "CMake", "SDL3", "Dear ImGui", "GLSL", "Android NDK"],
+    status: "Versão 1.0",
     featured: true,
-    demo: "https://mountrack.vercel.app/login",
-    repo: gh("mountrack"),
-    images: [
-      {
-        src: "/projects/mountrack/cover.webp",
-        alt: "Telas do MounTrack: dashboard, diário alimentar e metas",
-        width: 1012,
-        height: 871,
-      },
-    ],
-  },
-  {
-    slug: "vidaextra",
-    title: "VidaExtra®",
-    category: "web",
-    tagline: "SaaS B2C para controle de horas extras na Segurança Pública",
-    desc: "Inteligência e monetização do controle de horas extras. Calculadora AC-4, integração bidirecional com Google Calendar, paywall com Stripe, painel admin com auditoria em MongoDB e sincronização debounced de latência zero.",
-    tech: [
-      "Next.js 14",
-      "React 18",
-      "Stripe",
-      "MongoDB",
-      "Firebase",
-      "Google Calendar API",
-    ],
-    status: "Em produção",
-    featured: true,
-    demo: "https://vida-extra.vercel.app/",
-    private: true,
-  },
-  {
-    slug: "singularity",
-    title: "Singularity IDE",
-    category: "ia",
-    tagline: "Fork do Code-OSS com central para vários agentes de código",
-    desc: "IDE de código aberto baseada no Code-OSS 1.144, com identidade própria (nome, pastas de dados, protocolo de URL) e um painel de agentes que lança as CLIs que você já usa, começando pelo OpenCode, e mostra logs e resultados dentro do editor. Histórico do upstream preservado, com sincronização por merge de tags estáveis. Windows 11 primeiro.",
-    tech: ["TypeScript", "Electron", "Code - OSS", "OpenCode", "Open VSX"],
-    status: "Pré-alfa",
-    featured: true,
-    repo: gh("Singularity"),
-    images: [
-      {
-        src: "/projects/singularity/agents.webp",
-        alt: "Painel de Agentes da Singularity IDE com tarefa concluída pelo OpenCode",
-        width: 1336,
-        height: 848,
-      },
-      {
-        src: "/projects/singularity/models.webp",
-        alt: "Seleção de modelo e nível de esforço no painel de agentes",
-        width: 1336,
-        height: 848,
-      },
-    ],
-  },
-  {
-    slug: "hivemind",
-    title: "Hivemind",
-    category: "ia",
-    tagline: "Orquestrador local de agentes de programação",
-    desc: "Um cliente MCP lidera o job, escolhe os executores e verifica a entrega, enquanto o serviço mantém o estado compartilhado, controla a fila e registra evidências em SQLite e Git. Cada agente tem harness, papéis, modelo e nível de esforço próprios; tarefas rodam em worktrees isoladas e com aprovação.",
-    tech: ["TypeScript", "Node.js 24", "MCP", "SQLite", "Git worktrees"],
-    status: "Pré-release 0.1.0",
-    featured: true,
-    repo: gh("Hivemind"),
+    repo: gh("ThunderMan"),
   },
   {
     slug: "pulse",
     title: "Pulse",
-    category: "mobile",
+    category: "android",
     tagline: "Escalas, plantões e alarmes para quem trabalha em turnos",
     desc: "App Android nativo e local-first que reúne calendário de plantões, escalas recorrentes, extras, cancelamentos, notas e alarmes vinculados a cada plantão, com backup e restauração. Versão 1.1.3 (build 49), construído em 10 features e 8 manutenções, com Spec Kit, testes e aceite do APK.",
     tech: [
@@ -150,9 +83,20 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "vega",
+    title: "Vega",
+    category: "android",
+    tagline: "Teclado Android offline-first com foco em privacidade",
+    desc: "Teclado independente em Kotlin nativo, com português do Brasil e inglês como idiomas prioritários, recursos de léxico e emojis embarcados e evolução em ciclos curtos: implementar, gerar APK, testar no aparelho e aprovar. Sem código ou recursos proprietários.",
+    tech: ["Kotlin", "Android IME", "Offline-first", "Python"],
+    status: "Preview 69",
+    featured: true,
+    private: true,
+  },
+  {
     slug: "callorias",
     title: "Callorias",
-    category: "mobile",
+    category: "android",
     tagline: "Diário alimentar offline-first",
     desc: "Registro de refeições, metas de calorias e macros por data, hidratação com recipientes pessoais, alimentos e receitas próprios, leitor de código de barras e captura de tabela nutricional por câmera com etapa de revisão. Dados guardados no aparelho, tema claro/escuro e interface em PT-BR.",
     tech: ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Material 3"],
@@ -186,8 +130,163 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
-
-  // ───────────── IA & Dev Tools ─────────────
+  {
+    slug: "stive-stickers",
+    title: "Stive Stickers",
+    category: "android",
+    tagline: "Figurinhas para WhatsApp com recorte por IA, sem anúncios",
+    desc: "Remoção de fundo por IA no próprio aparelho, recorte manual, texto e borda, figurinhas animadas a partir de vídeo, GIF ou WebP e envio direto ao WhatsApp. Inclui um muxer de WebP animado escrito em Kotlin puro.",
+    tech: ["Kotlin", "Jetpack Compose", "ML Kit", "Media3", "Material 3"],
+    status: "APK disponível",
+    featured: true,
+    repo: gh("stive-stickers"),
+    icon: "/projects/icons/stive.svg",
+  },
+  {
+    slug: "sidekicker",
+    title: "Sidekicker",
+    category: "android",
+    tagline: "Seus apps a um deslize da borda da tela",
+    desc: "Sidebar de borda que abre favoritos, todos os apps e busca instantânea por cima de qualquer app. Alça personalizável, Material You, suporte a perfil de trabalho e atualização pelo próprio app com conferência de SHA-256 e assinatura.",
+    tech: ["Kotlin", "Jetpack Compose", "Material 3", "Overlay API"],
+    status: "APK disponível",
+    featured: true,
+    repo: gh("Sidekicker"),
+    icon: "/projects/icons/sidekicker.svg",
+  },
+  {
+    slug: "meufluxo",
+    title: "MeuFluxo",
+    category: "android",
+    tagline: "Finanças pessoais para renda variável",
+    desc: "App Android nativo para freelancers e profissionais de gig work: movimentações, contas e vencimentos com lembretes, fontes de renda, trabalhos avulsos, turnos em calendário interativo e cofre de documentos com OCR. 100% offline, arquitetura Gradle multi-módulo e desenvolvimento por especificações (F01–F11).",
+    tech: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Room",
+      "WorkManager",
+      "Multi-módulo",
+      "Offline-first",
+    ],
+    status: "Em desenvolvimento",
+    private: true,
+    images: [
+      {
+        src: "/projects/meufluxo/concept.webp",
+        alt: "Conceito visual do MeuFluxo: identidade, telas e componentes nos temas claro e escuro",
+        width: 1400,
+        height: 933,
+      },
+    ],
+  },
+  {
+    slug: "instatheft",
+    title: "Instatheft",
+    category: "android",
+    tagline: "Salva fotos e vídeos de redes sociais no aparelho",
+    desc: "Baixa publicações públicas do Instagram, TikTok e X direto no celular, sem servidor intermediário, anúncios ou coleta de dados. Integração com o botão Compartilhar, histórico local, layout adaptável para tablet e atualização pelo próprio app.",
+    tech: ["Kotlin", "Jetpack Compose", "Material 3"],
+    status: "APK disponível",
+    repo: gh("Instatheft"),
+    images: [
+      {
+        src: "/projects/icons/instatheft-banner.svg",
+        alt: "Banner do Instatheft",
+        width: 1280,
+        height: 400,
+      },
+    ],
+  },
+  {
+    slug: "apolo-booster",
+    title: "Apolo Booster",
+    category: "android",
+    tagline: "Amplificador de volume Android com honestidade técnica",
+    desc: "Amplia a loudness do mix de saída com LoudnessEnhancer, Equalizer e BassBoost na sessão global. Dial de boost, equalizador pelas bandas reais do aparelho e tela de diagnóstico do que o hardware suporta. Sem root, sem anúncios e sem internet.",
+    tech: ["Kotlin", "Jetpack Compose", "Material 3", "Audio Effects API"],
+    status: "Open source",
+    repo: gh("apolo-booster"),
+    icon: "/projects/icons/apolo.webp",
+    images: [
+      {
+        src: "/projects/apolo-booster/banner.webp",
+        alt: "Banner do Apolo Booster",
+        width: 1024,
+        height: 512,
+      },
+      {
+        src: "/projects/apolo-booster/ui.webp",
+        alt: "Conceito da interface do Apolo Booster",
+        width: 1024,
+        height: 1024,
+      },
+    ],
+  },
+  {
+    slug: "fall-of-everything",
+    title: "Fall of Everything",
+    category: "desktop",
+    tagline: "Sobrevivência isométrica na Unreal Engine 5",
+    desc: "Ato I de um jogo para PC com abertura em quadrinhos, furtividade, diálogos, HUD e pontos de retomada. Módulo de gameplay em C++, modelos e animações próprios feitos em Blender.",
+    tech: ["C++", "Unreal Engine 5", "Blender", "Python"],
+    status: "Em produção do Ato I",
+    private: true,
+  },
+  {
+    slug: "limpeza-segura",
+    title: "Limpeza Segura C",
+    category: "desktop",
+    tagline: "Libera espaço no Windows sem tocar no que importa",
+    desc: "App com interface gráfica que limpa apenas o que é regenerável: temporários, caches de npm, pnpm, Flutter, Gradle e Android, relatórios de falha e Lixeira. Log em tempo real, cancelamento seguro e distribuição como executável único.",
+    tech: ["Python", "Tkinter", "PyInstaller", "Windows"],
+    status: "Executável Windows",
+    private: true,
+    icon: "/projects/icons/limpeza.webp",
+  },
+  {
+    slug: "aldebaran",
+    title: "Aldebaran Imagens",
+    category: "desktop",
+    tagline: "Ponte local de geração de imagens para agentes de IA",
+    desc: "Servidor MCP e CLI que centralizam pedidos de criação e edição de imagens entre vários clientes na mesma máquina, com fila persistente em SQLite e worker automático.",
+    tech: ["Python", "MCP", "SQLite", "Pillow"],
+    status: "v0.1.0",
+    private: true,
+  },
+  {
+    slug: "singularity",
+    title: "Singularity IDE",
+    category: "ia",
+    tagline: "Fork do Code-OSS com central para vários agentes de código",
+    desc: "IDE de código aberto baseada no Code-OSS 1.144, com identidade própria (nome, pastas de dados, protocolo de URL) e um painel de agentes que lança as CLIs que você já usa, começando pelo OpenCode, e mostra logs e resultados dentro do editor. Histórico do upstream preservado, com sincronização por merge de tags estáveis. Windows 11 primeiro.",
+    tech: ["TypeScript", "Electron", "Code - OSS", "OpenCode", "Open VSX"],
+    status: "Pré-alfa",
+    repo: gh("Singularity"),
+    images: [
+      {
+        src: "/projects/singularity/agents.webp",
+        alt: "Painel de Agentes da Singularity IDE com tarefa concluída pelo OpenCode",
+        width: 1336,
+        height: 848,
+      },
+      {
+        src: "/projects/singularity/models.webp",
+        alt: "Seleção de modelo e nível de esforço no painel de agentes",
+        width: 1336,
+        height: 848,
+      },
+    ],
+  },
+  {
+    slug: "hivemind",
+    title: "Hivemind",
+    category: "ia",
+    tagline: "Orquestrador local de agentes de programação",
+    desc: "Um cliente MCP lidera o job, escolhe os executores e verifica a entrega, enquanto o serviço mantém o estado compartilhado, controla a fila e registra evidências em SQLite e Git. Cada agente tem harness, papéis, modelo e nível de esforço próprios; tarefas rodam em worktrees isoladas e com aprovação.",
+    tech: ["TypeScript", "Node.js 24", "MCP", "SQLite", "Git worktrees"],
+    status: "Pré-release 0.1.0",
+    repo: gh("Hivemind"),
+  },
   {
     slug: "antares",
     title: "Antares",
@@ -250,59 +349,51 @@ export const PROJECTS: Project[] = [
     status: "v0.4.0",
     repo: gh("Betelgeuse"),
   },
-
-  // ───────────── Mobile ─────────────
   {
-    slug: "meufluxo",
-    title: "MeuFluxo",
-    category: "mobile",
-    tagline: "Finanças pessoais para renda variável",
-    desc: "App Android nativo para freelancers e profissionais de gig work: movimentações, contas e vencimentos com lembretes, fontes de renda, trabalhos avulsos, turnos em calendário interativo e cofre de documentos com OCR. 100% offline, arquitetura Gradle multi-módulo e desenvolvimento por especificações (F01–F11).",
+    slug: "mountrack",
+    title: "MounTrack",
+    category: "web",
+    tagline: "SaaS de acompanhamento de tratamento e vida saudável",
+    desc: "Plataforma mobile-first para acompanhar tratamento, peso, rotina alimentar e metas. Dashboard com indicadores, diário alimentar com metas de macros, controle de água e busca nutricional integrada (TBCA + FatSecret). Funciona online e offline, com sincronização em nuvem.",
     tech: [
-      "Kotlin",
-      "Jetpack Compose",
-      "Room",
-      "WorkManager",
-      "Multi-módulo",
-      "Offline-first",
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Supabase",
+      "Firebase",
+      "Stripe",
+      "PWA",
     ],
-    status: "Em desenvolvimento",
-    private: true,
+    status: "Em produção",
+    demo: "https://mountrack.vercel.app/login",
+    repo: gh("mountrack"),
     images: [
       {
-        src: "/projects/meufluxo/concept.webp",
-        alt: "Conceito visual do MeuFluxo: identidade, telas e componentes nos temas claro e escuro",
-        width: 1400,
-        height: 933,
+        src: "/projects/mountrack/cover.webp",
+        alt: "Telas do MounTrack: dashboard, diário alimentar e metas",
+        width: 1012,
+        height: 871,
       },
     ],
   },
   {
-    slug: "apolo-booster",
-    title: "Apolo Booster",
-    category: "mobile",
-    tagline: "Amplificador de volume Android com honestidade técnica",
-    desc: "Amplia a loudness do mix de saída com LoudnessEnhancer, Equalizer e BassBoost na sessão global. Dial de boost, equalizador pelas bandas reais do aparelho e tela de diagnóstico do que o hardware suporta. Sem root, sem anúncios e sem internet.",
-    tech: ["Kotlin", "Jetpack Compose", "Material 3", "Audio Effects API"],
-    status: "Open source",
-    repo: gh("apolo-booster"),
-    images: [
-      {
-        src: "/projects/apolo-booster/banner.webp",
-        alt: "Banner do Apolo Booster",
-        width: 1024,
-        height: 512,
-      },
-      {
-        src: "/projects/apolo-booster/ui.webp",
-        alt: "Conceito da interface do Apolo Booster",
-        width: 1024,
-        height: 1024,
-      },
+    slug: "vidaextra",
+    title: "VidaExtra®",
+    category: "web",
+    tagline: "SaaS B2C para controle de horas extras na Segurança Pública",
+    desc: "Inteligência e monetização do controle de horas extras. Calculadora AC-4, integração bidirecional com Google Calendar, paywall com Stripe, painel admin com auditoria em MongoDB e sincronização debounced de latência zero.",
+    tech: [
+      "Next.js 14",
+      "React 18",
+      "Stripe",
+      "MongoDB",
+      "Firebase",
+      "Google Calendar API",
     ],
+    status: "Em produção",
+    demo: "https://vida-extra.vercel.app/",
+    private: true,
   },
-
-  // ───────────── Web & SaaS ─────────────
   {
     slug: "ar-software",
     title: "AR Software Development",
@@ -363,37 +454,15 @@ export const PROJECTS: Project[] = [
     demo: "https://magnata-crm-stock-ugo3.vercel.app/dashboard",
     repo: gh("magnata-crm-stock"),
   },
-
-  // ───────────── Games ─────────────
   {
-    slug: "unfallen",
-    title: "Unfallen",
+    slug: "mistress-of-blood",
+    title: "Mistress of Blood",
     category: "games",
-    tagline: "Ação e sobrevivência isométrica 2.5D",
-    desc: "Jogo web de sobrevivência narrativa ambientado em um hospital durante o colapso de uma pandemia. Motor isométrico com colisão e depth-sorting, estamina e lanterna, inventário de 12 slots, inimigos com detecção, autenticação Firebase e cloud save em MongoDB.",
-    tech: ["Next.js", "Phaser 3", "TypeScript", "Firebase Auth", "MongoDB"],
-    status: "MVP técnico",
-    repo: gh("unfallen-game"),
-    images: [
-      {
-        src: "/projects/unfallen/hero.webp",
-        alt: "Arte de capa do Unfallen: Plantão Final",
-        width: 1024,
-        height: 1024,
-      },
-      {
-        src: "/projects/unfallen/engine.webp",
-        alt: "Unfallen: motor isométrico",
-        width: 1024,
-        height: 1024,
-      },
-      {
-        src: "/projects/unfallen/combat.webp",
-        alt: "Unfallen: combate e patrulha",
-        width: 1024,
-        height: 1024,
-      },
-    ],
+    tagline: "Action-platformer gótico 2.5D",
+    desc: "Jogo de ação e plataforma com narrativa própria, desenvolvido na Godot 4 em entregas jogáveis e cumulativas.",
+    tech: ["Godot 4", "GDScript", "Blender"],
+    status: "Em desenvolvimento",
+    private: true,
   },
   {
     slug: "vespera",
@@ -421,6 +490,36 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "unfallen",
+    title: "Unfallen",
+    category: "games",
+    tagline: "Ação e sobrevivência isométrica 2.5D",
+    desc: "Jogo web de sobrevivência narrativa ambientado em um hospital durante o colapso de uma pandemia. Motor isométrico com colisão e depth-sorting, estamina e lanterna, inventário de 12 slots, inimigos com detecção, autenticação Firebase e cloud save em MongoDB.",
+    tech: ["TypeScript", "Next.js", "Phaser 3", "Firebase Auth", "MongoDB"],
+    status: "MVP técnico",
+    repo: gh("unfallen-game"),
+    images: [
+      {
+        src: "/projects/unfallen/hero.webp",
+        alt: "Arte de capa do Unfallen: Plantão Final",
+        width: 1024,
+        height: 1024,
+      },
+      {
+        src: "/projects/unfallen/engine.webp",
+        alt: "Unfallen: motor isométrico",
+        width: 1024,
+        height: 1024,
+      },
+      {
+        src: "/projects/unfallen/combat.webp",
+        alt: "Unfallen: combate e patrulha",
+        width: 1024,
+        height: 1024,
+      },
+    ],
+  },
+  {
     slug: "atelie-da-lulu",
     title: "Ateliê da Lulu 3D",
     category: "games",
@@ -439,8 +538,26 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
-
-  // ───────────── Mais projetos (lista compacta) ─────────────
+  {
+    slug: "nutritrack-br",
+    title: "Nutritrack BR",
+    category: "android",
+    tagline: "Controle alimentar em Flutter",
+    desc: "App Flutter para controle alimentar.",
+    tech: ["Flutter", "Dart"],
+    status: "Repositório público",
+    repo: gh("Nutritrack_BR"),
+  },
+  {
+    slug: "paguei",
+    title: "Paguei!",
+    category: "android",
+    tagline: "Controle de economia em Flutter",
+    desc: "App Flutter para organização financeira.",
+    tech: ["Flutter", "Dart"],
+    status: "Repositório público",
+    repo: gh("paguei-"),
+  },
   {
     slug: "raio-de-sol",
     title: "Ateliê Raio de Sol",
@@ -453,19 +570,9 @@ export const PROJECTS: Project[] = [
     repo: gh("raiodesolatelie.com.br"),
   },
   {
-    slug: "nutritrack-br",
-    title: "Nutritrack BR",
-    category: "mobile",
-    tagline: "Controle alimentar em Flutter",
-    desc: "App Flutter para controle alimentar.",
-    tech: ["Flutter", "Dart"],
-    status: "Repositório público",
-    repo: gh("Nutritrack_BR"),
-  },
-  {
     slug: "mountrack-mobile",
     title: "MounTrack Mobile",
-    category: "mobile",
+    category: "web",
     tagline: "Versão mobile do MounTrack",
     desc: "Acompanhamento terapêutico com controle de peso, doses, nutrição e metas; funciona online e offline com sincronização em nuvem.",
     tech: ["TypeScript", "Mobile"],
@@ -520,8 +627,9 @@ export const PROJECTS: Project[] = [
 
 /** Slugs exibidos na lista compacta "Mais projetos" */
 export const COMPACT_SLUGS = [
-  "raio-de-sol",
   "nutritrack-br",
+  "paguei",
+  "raio-de-sol",
   "mountrack-mobile",
   "react2text",
   "utility-pro",

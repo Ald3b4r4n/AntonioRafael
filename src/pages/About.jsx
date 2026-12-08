@@ -1,18 +1,33 @@
 import styles from "./About.module.css";
 import SEO from "../components/SEO";
 
-export default function About() {
+const AREAS = [
+  {
+    title: "Android",
+    lead: "Apps nativos e multiplataforma, offline-first.",
+    accent: "#b794ff",
+    tech: ["Kotlin", "Jetpack Compose", "Flutter", "Dart", "Room"],
+  },
+  {
+    title: "Desktop",
+    lead: "Software para Windows, do utilitário ao runtime nativo.",
+    accent: "#6ea8ff",
+    tech: ["C++", "C#", "Python", "CMake", "SDL3", "Unreal Engine"],
+  },
+];
+
+export default function About({ onSeeProjects }) {
   return (
     <section className="section" aria-labelledby="about-title">
       <SEO
-        title="Antônio Rafael — CEO & Full Stack Developer"
-        description="CEO da A&R Software Development. Engenheiro de Software Full Stack. React, Node.js, TypeScript. Construo produtos digitais que resolvem problemas reais."
+        title="Antônio Rafael — Desenvolvedor Android e Desktop"
+        description="CEO da A&R Software Development. Apps Android em Kotlin e Flutter e software de desktop em C++, C# e Python."
         path="/"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Antônio Rafael Souza Cruz de Noronha",
-          jobTitle: "CEO & Full Stack Developer",
+          jobTitle: "CEO & Desenvolvedor Android e Desktop",
           url: "https://antoniorafael.dev/",
           sameAs: [
             "https://www.linkedin.com/in/antonio-rafael-souza-cruz-de-noronha-249539111/",
@@ -41,15 +56,15 @@ export default function About() {
           </div>
 
           <h1 id="about-title" className={styles.display}>
-            Construo produtos
+            Apps Android
             <br />
-            <span className={styles.gradient}>que importam.</span>
+            <span className={styles.gradient}>e desktop.</span>
           </h1>
 
           <p className={styles.lead}>
-            Engenheiro de Software com foco em React, React Native, Next.js,
-            Node.js e TypeScript. Transformo ideias em aplicações performáticas,
-            acessíveis e com design que faz diferença.
+            Engenheiro de Software focado em Kotlin e Flutter no celular e em
+            C++, C# e Python no computador. Software rápido, que funciona offline
+            e respeita quem usa.
           </p>
 
           {/* Bio pessoal */}
@@ -64,16 +79,23 @@ export default function About() {
           </div>
 
           <div className={styles.actions}>
+            <button
+              type="button"
+              className={styles.btnPrimary}
+              onClick={onSeeProjects}
+            >
+              Ver projetos
+              <span className={styles.arrow} aria-hidden="true">
+                &rarr;
+              </span>
+            </button>
             <a
               href="https://github.com/Ald3b4r4n"
               target="_blank"
               rel="noreferrer"
-              className={styles.btnPrimary}
+              className={styles.btnSecondary}
             >
-              Ver no GitHub
-              <span className={styles.arrow} aria-hidden="true">
-                &rarr;
-              </span>
+              GitHub
             </a>
             <a
               href="https://www.linkedin.com/in/antonio-rafael-souza-cruz-de-noronha-249539111/"
@@ -93,27 +115,22 @@ export default function About() {
             </a>
           </div>
 
-          <div className={styles.stack}>
-            <span className={styles.stackLabel}>Stack principal</span>
-            <div className={styles.chips}>
-              <span>Python</span>
-              <span>Kotlin</span>
-              <span>Jetpack Compose</span>
-              <span>Flutter</span>
-              <span>React</span>
-              <span>React Native</span>
-              <span>Next.js</span>
-              <span>TypeScript</span>
-              <span>Node.js</span>
-              <span>PostgreSQL</span>
-              <span>Firebase</span>
-              <span>MongoDB</span>
-              <span>Supabase</span>
-              <span>Three.js</span>
-              <span>Phaser</span>
-              <span>MCP &amp; agentes de IA</span>
-              <span>Extensões VS Code</span>
-            </div>
+          <div className={styles.areas}>
+            {AREAS.map((area) => (
+              <div
+                key={area.title}
+                className={styles.area}
+                style={{ "--accent": area.accent }}
+              >
+                <h2 className={styles.areaTitle}>{area.title}</h2>
+                <p className={styles.areaLead}>{area.lead}</p>
+                <ul className={styles.chips} aria-label={`Stack ${area.title}`}>
+                  {area.tech.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </div>

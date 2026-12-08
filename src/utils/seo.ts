@@ -33,10 +33,10 @@ export type JsonLdObject = Record<string, unknown>;
 // ---------------------------------------------------------------------------
 
 const OWNER_NAME = "Antônio Rafael Souza Cruz de Noronha";
-const OWNER_JOB_TITLE = "Full Stack Developer";
+const OWNER_JOB_TITLE = "Android and Desktop Developer";
 const DEFAULT_SITE_NAME = "Portfólio — Antônio Rafael";
 const TITLE_SEPARATOR = " — ";
-const DEFAULT_TITLE = `${OWNER_NAME} — Desenvolvedor Full Stack`;
+const DEFAULT_TITLE = `${OWNER_NAME} — Desenvolvedor Android e Desktop`;
 const SITE_LANGUAGE = "pt-BR";
 
 const SAME_AS_LINKS: readonly string[] = [
