@@ -91,7 +91,8 @@ jobs:
   test-e2e:
     name: E2E Tests
     needs: build
-    runs-on: ubuntu-latest
+    # Playwright 1.59 não instala o Chromium no ubuntu 26.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
