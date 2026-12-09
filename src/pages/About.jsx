@@ -56,21 +56,22 @@ export default function About({ onSeeProjects }) {
           </div>
 
           <h1 id="about-title" className={styles.display}>
-            Apps Android
+            Do mobile
             <br />
-            <span className={styles.gradient}>e desktop.</span>
+            <span className={styles.gradient}>ao desktop.</span>
           </h1>
 
           <p className={styles.lead}>
-            Engenheiro de Software focado em Kotlin e Flutter no celular e em
-            C++, C# e Python no computador. Software rápido, que funciona offline
-            e respeita quem usa.
+            Projeto e desenvolvo aplicativos Android, nativos em Kotlin e
+            multiplataforma em Flutter, e softwares para desktop em C++, C# e
+            Python. Arquitetura sólida, desempenho e qualidade, do protótipo à
+            entrega.
           </p>
 
           {/* Bio pessoal */}
           <div className={styles.bio}>
             <p>
-              Sou Antônio Rafael — estudante de Engenharia de Software, policial
+              Sou Antônio Rafael — Engenheiro de Software, policial
               militar, casado e pai. Fundei a A&amp;R Software Development para
               construir produtos digitais que resolvem problemas reais do dia a
               dia. Trago da minha jornada disciplina, responsabilidade e uma

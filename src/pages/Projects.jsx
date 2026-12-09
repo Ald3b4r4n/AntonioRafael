@@ -293,11 +293,11 @@ export default function Projects() {
         <div className={styles.header}>
           <p className={styles.eyebrow}>Portfólio</p>
           <h1 id="projects-title" className={styles.heading}>
-            Apps Android e <span className={styles.gradient}>desktop</span>
+            Projetos de <span className={styles.gradient}>mobile e desktop</span>
           </h1>
           <p className={styles.sub}>
-            Meu foco hoje: Kotlin e Flutter no celular; C++, C# e Python no
-            computador. Código aberto no{" "}
+            Aplicativos Android em Kotlin e Flutter e softwares para desktop em
+            C++, C# e Python. Código aberto no{" "}
             <a
               href={GITHUB_PROFILE}
               target="_blank"
