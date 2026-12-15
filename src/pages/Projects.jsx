@@ -223,14 +223,14 @@ const SECTION_COPY = {
   },
   desktop: {
     title: "Software de desktop",
-    lead: "C++ e Python para Windows: runtimes, utilitários e jogos.",
+    lead: "Kotlin, C++ e Python: programas, runtimes e utilitários.",
   },
   ia: {
     title: "IA & Dev Tools",
     lead: "Ferramentas para quem programa com agentes.",
   },
   web: { title: "Web & SaaS", lead: "Produtos e sites no ar." },
-  games: { title: "Games", lead: "Jogos próprios, do navegador ao PC." },
+  games: { title: "Games", lead: "Jogos próprios e ports que rodam a cópia original do jogador." },
 };
 
 function Section({ id, featured, regular }) {
