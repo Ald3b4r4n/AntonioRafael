@@ -3,6 +3,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  overflow: clip; /* nem por foco nem por âncora ela rola por dentro */
   min-height: 300px;
   display: grid;
   align-items: center;

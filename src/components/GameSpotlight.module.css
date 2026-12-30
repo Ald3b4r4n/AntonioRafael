@@ -6,6 +6,7 @@
   background: #07060b;
   color: #efe7d9;
   overflow: hidden;
+  overflow: clip; /* nem por foco nem por âncora ela rola por dentro */
 }
 .top {
   position: relative;
