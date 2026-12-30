@@ -17,7 +17,7 @@ const AREAS = [
   },
   {
     title: "Games",
-    lead: "Jogos próprios na Antônio Rafael Games e clássicos de volta à vida.",
+    lead: "Jogos próprios pela Antônio Rafael Games e ports de clássicos.",
     accent: "#ff7a6b",
     tech: ["Godot 4", "GDScript", "Unreal Engine", "Phaser 3", "Blender"],
   },
@@ -69,25 +69,23 @@ export default function About({ onSeeProjects }) {
           </h1>
 
           <p className={styles.lead}>
-            Projeto e desenvolvo aplicativos Android, nativos em Kotlin e
-            multiplataforma em Flutter, e softwares para desktop em C++, C# e
-            Python. Arquitetura sólida, desempenho e qualidade, do protótipo à
-            entrega.
+            Desenvolvo aplicativos Android em Kotlin e Flutter, programas para
+            computador em C++, C# e Python e jogos em Godot.
           </p>
 
           {/* Bio pessoal */}
           <div className={styles.bio}>
             <p>
-              Sou Antônio Rafael — Engenheiro de Software, policial
-              militar, casado e pai. Fundei a A&amp;R Software Development para
-              construir produtos digitais que resolvem problemas reais do dia a
-              dia. Trago da minha jornada disciplina, responsabilidade e uma
-              obsessão por entregar software que funciona.
+              Sou Antônio Rafael, engenheiro de software, policial militar,
+              casado e pai. Fundei a A&amp;R Software Development, por onde
+              publico meus aplicativos, sites e programas. Alguns são para quem
+              trabalha em escala, como o Pulse, que organiza plantões e alarmes,
+              e o VidaExtra, que controla horas extras na Segurança Pública.
             </p>
             <p>
-              Os jogos são a minha paixão. Na Antônio Rafael Games, a divisão de
-              jogos da empresa, dirijo e desenvolvo Mistress of Blood, para
-              Windows e Android.
+              Também sou apaixonado por jogos. Pela Antônio Rafael Games, a
+              divisão de jogos da empresa, dirijo e desenvolvo Mistress of
+              Blood, um metroidvania gótico para Android e PC.
             </p>
           </div>
 

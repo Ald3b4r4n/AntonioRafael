@@ -27,7 +27,7 @@ export default function GameBanner() {
           />
         </h2>
         <p className={styles.line}>
-          Meu jogo gótico de ação. Demonstração grátis para Android.
+          Metroidvania gótico para Android e PC. Jogue a demonstração grátis.
         </p>
         <a
           className={styles.cta}
