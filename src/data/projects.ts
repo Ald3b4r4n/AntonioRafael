@@ -7,6 +7,14 @@ export interface ProjectImage {
   height: number;
 }
 
+export interface ProjectVideo {
+  title: string;
+  /** Endereço do arquivo .mp4 */
+  src: string;
+  /** Capa em /public, exibida antes de tocar */
+  poster: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -25,6 +33,8 @@ export interface Project {
   /** Código-fonte fechado: o card mostra o selo e a síntese do README */
   private?: boolean;
   images?: ProjectImage[];
+  /** Trailer e cenas; o projeto ganha o destaque com o cinema */
+  videos?: ProjectVideo[];
   /** Ícone do app, usado na capa quando não há capturas */
   icon?: string;
 }
@@ -43,6 +53,15 @@ export const FOCUS: CategoryId[] = ["android", "desktop"];
 export const GITHUB_PROFILE = "https://github.com/Ald3b4r4n";
 
 const gh = (name: string) => `${GITHUB_PROFILE}/${name}`;
+
+export const MOB_SITE = "https://ald3b4r4n.github.io/mistress-of-blood-demo/";
+
+/** Os vídeos moram na página do jogo; aqui ficam só as capas */
+const mobVideo = (title: string, file: string): ProjectVideo => ({
+  title,
+  src: `${MOB_SITE}video/${file}.mp4`,
+  poster: `/projects/mistress-of-blood/${file}.webp`,
+});
 
 export const PROJECTS: Project[] = [
   {
@@ -609,11 +628,41 @@ export const PROJECTS: Project[] = [
     slug: "mistress-of-blood",
     title: "Mistress of Blood",
     category: "games",
-    tagline: "Action-platformer gótico 2.5D",
-    desc: "Jogo de ação e plataforma com narrativa própria, desenvolvido na Godot 4 em entregas jogáveis e cumulativas.",
-    tech: ["Godot 4", "GDScript", "Blender"],
-    status: "Em desenvolvimento",
+    tagline: "Jogo gótico de ação e exploração em 2.5D",
+    desc: "Levaram a filha de Antonius Ravel na noite em que a lua nasceu vermelha. Treze chefes com nome, voz e história, e nove almas que ele arranca deles para lutar ao seu lado. É o maior projeto da Antônio Rafael Games, a divisão de jogos da minha empresa. As duas primeiras fases já estão numa demonstração grátis para Android; o jogo completo vem para a Steam e a Google Play.",
+    tech: ["Godot 4", "GDScript", "Blender", "Android"],
+    status: "Demonstração no ar",
+    featured: true,
     private: true,
+    demo: MOB_SITE,
+    images: [
+      {
+        src: "/projects/mistress-of-blood/poder-mae-do-poco.webp",
+        alt: "Antonius solta o Grito do Poço: o espírito da Mãe do Poço surge gigante e uma onda arrasta os inimigos",
+        width: 1000,
+        height: 406,
+      },
+      {
+        src: "/projects/mistress-of-blood/poder-carrasco.webp",
+        alt: "A alma do Carrasco ergue uma forca vermelha que iça os inimigos",
+        width: 1000,
+        height: 406,
+      },
+      {
+        src: "/projects/mistress-of-blood/poder-estrige.webp",
+        alt: "As asas roxas da Estrige fazem chover penas em brasa",
+        width: 1000,
+        height: 406,
+      },
+    ],
+    videos: [
+      mobVideo("Trailer", "trailer"),
+      mobVideo("Vaelkhor", "luta-vaelkhor"),
+      mobVideo("O Balseiro", "luta-balseiro"),
+      mobVideo("O Fundidor", "luta-fundidor"),
+      mobVideo("O Carrasco", "luta-carrasco"),
+      mobVideo("Morvath", "luta-morvath"),
+    ],
   },
   {
     slug: "vespera",
@@ -799,3 +848,6 @@ export const REGULAR = PROJECTS.filter(
 
 export const categoryLabel = (id: CategoryId): string =>
   CATEGORIES.find((c) => c.id === id)?.label ?? id;
+
+/** O projeto com cinema próprio, no alto da página */
+export const SPOTLIGHT = PROJECTS.find((p) => p.videos?.length);

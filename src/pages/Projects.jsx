@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import styles from "./Projects.module.css";
 import SEO from "../components/SEO";
+import GameSpotlight from "../components/GameSpotlight";
 import {
   CATEGORIES,
   COMPACT,
@@ -8,6 +9,7 @@ import {
   GITHUB_PROFILE,
   PROJECTS,
   REGULAR,
+  SPOTLIGHT,
   categoryLabel,
 } from "../data/projects";
 
@@ -230,7 +232,10 @@ const SECTION_COPY = {
     lead: "Ferramentas para quem programa com agentes.",
   },
   web: { title: "Web & SaaS", lead: "Produtos e sites no ar." },
-  games: { title: "Games", lead: "Jogos próprios e ports que rodam a cópia original do jogador." },
+  games: {
+    title: "Games",
+    lead: "Jogos próprios da Antônio Rafael Games e ports que rodam a cópia original do jogador.",
+  },
 };
 
 function Section({ id, featured, regular }) {
@@ -276,7 +281,7 @@ export default function Projects() {
     <section className="section" aria-labelledby="projects-title">
       <SEO
         title="Projetos"
-        description="Apps Android em Kotlin e Flutter e software de desktop em C++ e Python: ThunderMan, Pulse, Vega, Callorias, Stive Stickers e mais."
+        description="Mistress of Blood, da Antônio Rafael Games, apps Android em Kotlin e Flutter e software de desktop em C++ e Python: ThunderMan, Pulse, Vega e mais."
         path="/projetos"
         jsonLd={{
           "@context": "https://schema.org",
@@ -293,11 +298,12 @@ export default function Projects() {
         <div className={styles.header}>
           <p className={styles.eyebrow}>Portfólio</p>
           <h1 id="projects-title" className={styles.heading}>
-            Projetos de <span className={styles.gradient}>mobile e desktop</span>
+            Projetos de{" "}
+            <span className={styles.gradient}>mobile, desktop e games</span>
           </h1>
           <p className={styles.sub}>
-            Aplicativos Android em Kotlin e Flutter e softwares para desktop em
-            C++, C# e Python. Código aberto no{" "}
+            Aplicativos Android em Kotlin e Flutter, softwares para desktop em
+            C++, C# e Python e jogos em Godot. Código aberto no{" "}
             <a
               href={GITHUB_PROFILE}
               target="_blank"
@@ -329,12 +335,18 @@ export default function Projects() {
           ))}
         </div>
 
+        {SPOTLIGHT && matches(SPOTLIGHT) && (
+          <GameSpotlight project={SPOTLIGHT} />
+        )}
+
         {CATEGORIES.filter((c) => filter === "all" || filter === c.id).map(
           (c) => (
             <Section
               key={c.id}
               id={c.id}
-              featured={FEATURED.filter((p) => p.category === c.id)}
+              featured={FEATURED.filter(
+                (p) => p.category === c.id && p !== SPOTLIGHT,
+              )}
               regular={REGULAR.filter((p) => p.category === c.id)}
             />
           ),

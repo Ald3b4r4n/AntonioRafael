@@ -292,7 +292,7 @@ export default function LanyardBadge() {
               <br />
               RAFAEL
             </div>
-            <div className={styles.role}>Android &amp; Desktop</div>
+            <div className={styles.role}>Android, Desktop &amp; Games</div>
             <div className={styles.meta}>CEO &mdash; A&amp;R Software Development</div>
           </div>
           <div className={styles.gloss} />

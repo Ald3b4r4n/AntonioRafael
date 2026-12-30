@@ -1,0 +1,91 @@
+/* Faixa do jogo na home: a mesma pintura da página de Mistress of Blood */
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 300px;
+  display: grid;
+  align-items: center;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(232, 66, 76, 0.45);
+  background: #07060b;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #07060bf2 0, #07060bb0 42%, #07060b00 78%);
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 30%;
+}
+.hero {
+  position: absolute;
+  z-index: -2;
+  right: 2%;
+  bottom: -34%;
+  height: 128%;
+  width: auto;
+  max-width: none;
+}
+.body {
+  padding: var(--space-6);
+  max-width: 340px;
+}
+.logo {
+  margin: 0;
+}
+.logo img {
+  display: block;
+  width: min(230px, 60vw);
+  height: auto;
+}
+.line {
+  margin: var(--space-3) 0 var(--space-4);
+  color: #f1e9dc;
+  font-size: var(--font-size-md);
+  line-height: 1.4;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: #c31f2d;
+  color: #fff;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+.cta:hover {
+  background: #d8323f;
+}
+@media (max-width: 560px) {
+  .banner {
+    align-items: end;
+    min-height: 470px;
+  }
+  .banner::before {
+    background: linear-gradient(0deg, #07060b 30%, #07060bb8 52%, #07060b00 78%);
+  }
+  .hero {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: auto;
+    top: 16px;
+    height: 330px;
+  }
+  .body {
+    padding: var(--space-5);
+    max-width: none;
+  }
+}

@@ -1,5 +1,6 @@
 import styles from "./About.module.css";
 import SEO from "../components/SEO";
+import GameBanner from "../components/GameBanner";
 
 const AREAS = [
   {
@@ -12,7 +13,13 @@ const AREAS = [
     title: "Desktop",
     lead: "Software para Windows, do utilitário ao runtime nativo.",
     accent: "#6ea8ff",
-    tech: ["C++", "C#", "Python", "CMake", "SDL3", "Unreal Engine"],
+    tech: ["C++", "C#", "Python", "CMake", "SDL3"],
+  },
+  {
+    title: "Games",
+    lead: "Jogos próprios na Antônio Rafael Games e clássicos de volta à vida.",
+    accent: "#ff7a6b",
+    tech: ["Godot 4", "GDScript", "Unreal Engine", "Phaser 3", "Blender"],
   },
 ];
 
@@ -20,14 +27,14 @@ export default function About({ onSeeProjects }) {
   return (
     <section className="section" aria-labelledby="about-title">
       <SEO
-        title="Antônio Rafael — Desenvolvedor Android e Desktop"
-        description="CEO da A&R Software Development. Apps Android em Kotlin e Flutter e software de desktop em C++, C# e Python."
+        title="Antônio Rafael — Desenvolvedor Android, Desktop e Games"
+        description="CEO da A&R Software Development. Apps Android em Kotlin e Flutter, software de desktop em C++, C# e Python e jogos na Antônio Rafael Games."
         path="/"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Antônio Rafael Souza Cruz de Noronha",
-          jobTitle: "CEO & Desenvolvedor Android e Desktop",
+          jobTitle: "CEO & Desenvolvedor Android, Desktop e Games",
           url: "https://antoniorafael.dev/",
           sameAs: [
             "https://www.linkedin.com/in/antonio-rafael-souza-cruz-de-noronha-249539111/",
@@ -77,6 +84,11 @@ export default function About({ onSeeProjects }) {
               dia. Trago da minha jornada disciplina, responsabilidade e uma
               obsessão por entregar software que funciona.
             </p>
+            <p>
+              Os jogos são a minha paixão. Na Antônio Rafael Games, a divisão de
+              jogos da empresa, dirijo e desenvolvo Mistress of Blood, para
+              Windows e Android.
+            </p>
           </div>
 
           <div className={styles.actions}>
@@ -115,6 +127,8 @@ export default function About({ onSeeProjects }) {
               WhatsApp
             </a>
           </div>
+
+          <GameBanner />
 
           <div className={styles.areas}>
             {AREAS.map((area) => (
